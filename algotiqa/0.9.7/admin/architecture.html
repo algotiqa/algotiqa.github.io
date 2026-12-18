@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Keycloak setup :: The Algotiqa trading platform</title>
-    <link rel="canonical" href="https://algotiqa.github.io/algotiqa/dev/admin/keycloak.html">
+    <title>Architecture :: The Algotiqa trading platform</title>
+    <link rel="canonical" href="https://algotiqa.github.io/algotiqa/0.9.7/admin/architecture.html">
     <meta name="generator" content="Antora 3.2.3">
     <link rel="stylesheet" href="../../../_/css/site.css">
   </head>
@@ -32,7 +32,7 @@
   </nav>
 </header>
 <div class="body">
-<div class="nav-container" data-component="algotiqa" data-version="dev">
+<div class="nav-container" data-component="algotiqa" data-version="0.9.7">
   <aside class="nav">
     <div class="panels">
 <div class="nav-panel-menu is-active" data-panel="menu">
@@ -131,10 +131,10 @@
     <button class="nav-item-toggle"></button>
     <span class="nav-text">Administration guide</span>
 <ul class="nav-list">
-  <li class="nav-item" data-depth="2">
+  <li class="nav-item is-current-page" data-depth="2">
     <a class="nav-link" href="architecture.html">Architecture</a>
   </li>
-  <li class="nav-item is-current-page" data-depth="2">
+  <li class="nav-item" data-depth="2">
     <a class="nav-link" href="keycloak.html">Keycloak setup</a>
   </li>
   <li class="nav-item" data-depth="2">
@@ -164,14 +164,14 @@
 <div class="nav-panel-explore" data-panel="explore">
   <div class="context">
     <span class="title">Algotiqa</span>
-    <span class="version">dev</span>
+    <span class="version">0.9.7</span>
   </div>
   <ul class="components">
     <li class="component is-current">
       <div class="title"><a href="../home.html">Algotiqa</a></div>
       <ul class="versions">
         <li class="version is-current is-latest">
-          <a href="../home.html">dev</a>
+          <a href="../home.html">0.9.7</a>
         </li>
         <li class="version">
           <a href="../../0.9.6/home.html">0.9.6</a>
@@ -191,14 +191,14 @@
   <ul>
     <li><a href="../home.html">Algotiqa</a></li>
     <li>Administration guide</li>
-    <li><a href="keycloak.html">Keycloak setup</a></li>
+    <li><a href="architecture.html">Architecture</a></li>
   </ul>
 </nav>
 <div class="page-versions">
-  <button class="version-menu-toggle" title="Show other versions of page">dev</button>
+  <button class="version-menu-toggle" title="Show other versions of page">0.9.7</button>
   <div class="version-menu">
-    <a class="version is-current" href="keycloak.html">dev</a>
-    <a class="version" href="../../0.9.6/admin/keycloak.html">0.9.6</a>
+    <a class="version is-current" href="architecture.html">0.9.7</a>
+    <a class="version" href="../../0.9.6/admin/architecture.html">0.9.6</a>
   </div>
 </div>
 </div>
@@ -207,98 +207,115 @@
   <div class="toc-menu"></div>
 </aside>
 <article class="doc">
-<h1 class="page">Keycloak setup</h1>
+<h1 class="page">Architecture</h1>
 <div class="sect1">
-<h2 id="_starting_keycloak"><a class="anchor" href="#_starting_keycloak"></a>Starting Keycloak</h2>
+<h2 id="_introduction"><a class="anchor" href="#_introduction"></a>Introduction</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>You need to pull the <code>environment</code> repository and have both Podman and Podman compose packages installed.
-Once done, enter the <code>identity-provider</code> folder and run Podman:</p>
+<p>The platform is designed as a set of microservices and engines:</p>
 </div>
-<div class="listingblock">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Component</th>
+<th class="tableblock halign-left valign-top">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gateway</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Common entrypoint for the platform that dispatches requests to all other components</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Web user interface</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Graphical interface of the platform</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Inventory Server</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Manages the inventory: trading systems, sessions, instruments, connections, etc&#8230;&#8203;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Portfolio Trader</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Takes care of trading system executions, portfolios, metrics collection and money management in general</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Data Collector</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stores instrument data into a local database (Timescale DB). Provide data to all other components</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">System Adapter</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Connects Algotiqa to external data providers and brokers</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rewind engine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">This is the trading runtime: takes prices from the data collector and sends buy/sell orders to adapters. Uses the Tiq engine to run trading systems</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Storage manager</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Manages all file related contents associated to a trading system (Tiq code, documentation, etc&#8230;&#8203;)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>There is also a small set of other minor components. As the development of the platform requires ages, some components have been developed to take advantage of other existing products (like Multicharts).</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Component</th>
+<th class="tableblock halign-left valign-top">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Strategy Fetcher</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Component to read exported metrics generated above and export them as REST services</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Strategy metrics export</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Multicharts function in PowerLanguage to export daily profits in semi-CSV format</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_design"><a class="anchor" href="#_design"></a>Design</h2>
+<div class="sectionbody">
+<div class="imageblock">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-asciidoc hljs" data-lang="asciidoc">cd identity-provider
-sudo rm -rf database
-mkdir database
-podman compose up -d</code></pre>
+<img src="../_images/admin/architecture/components.png" alt="components">
 </div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_importing_the_realm"><a class="anchor" href="#_importing_the_realm"></a>Importing the realm</h2>
+<h2 id="_queue_subsystem"><a class="anchor" href="#_queue_subsystem"></a>Queue subsystem</h2>
 <div class="sectionbody">
-<div class="paragraph">
-<p>Go to: <a href="https://algotiqa:8443/auth" class="bare">https://algotiqa:8443/auth</a> and login using the default credentials:</p>
+<div class="imageblock">
+<div class="content">
+<img src="../_images/admin/architecture/queues.png" alt="queues">
 </div>
-<div class="ulist">
-<ul>
-<li>
-<p>Username: <code>admin</code></p>
-</li>
-<li>
-<p>Password: <code>admin</code></p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>Click the <code>Keycloak</code> dropdown and select <code>Create realm</code>. Click <code>Browse</code> and upload the <code>algotiqa-realm.json</code> inside the
-<code>identity-provider</code> folder. Now, clicking <code>Create</code> the <code>algotiqa</code> realm will be created.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_configuring_users"><a class="anchor" href="#_configuring_users"></a>Configuring users</h2>
+<h2 id="_roadmap"><a class="anchor" href="#_roadmap"></a>Roadmap</h2>
 <div class="sectionbody">
-<div class="sect2">
-<h3 id="_creating_a_normal_user"><a class="anchor" href="#_creating_a_normal_user"></a>Creating a normal user</h3>
 <div class="paragraph">
-<p>After login, select the <code>algotiqa</code> realm. We need to create an admin user (<code>admin</code>) and a generic user
-(<code>user</code>). Click <code>Users</code> on the left and then the <code>Create new user</code> button. Use the following settings:</p>
+<p>A (possible) roadmap is depicted below:</p>
 </div>
-<div class="ulist">
-<ul>
-<li>
-<p>Email verified = yes</p>
-</li>
-<li>
-<p>Username       = user</p>
-</li>
-<li>
-<p>First name     = User</p>
-</li>
-<li>
-<p>Last name      = User</p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>Then, click <code>Create</code>. Now, on the user tab, click <code>Credentials</code> and then <code>Set password</code>. Use the following settings:
-- Temporary = Off
-- Password = <code>user</code> (or any other password)</p>
-</div>
-<div class="paragraph">
-<p>Click <code>Save</code> and then the <code>Save password</code> button.</p>
-</div>
-<div class="paragraph">
-<p>Now, click <code>Role mapping</code>, then <code>Assign role</code> and select the <code>User</code> role.</p>
-</div>
-</div>
-<div class="sect2">
-<h3 id="_creating_an_administrator"><a class="anchor" href="#_creating_an_administrator"></a>Creating an administrator</h3>
-<div class="paragraph">
-<p>Use the same process described above to create the <code>admin</code> user. Use:
-- Username   = admin
-- First name = Admin
-- Last name  = Admin
-- Password   = <code>admin</code> (or any other password)
-- Role       = admin</p>
-</div>
-</div>
-<div class="sect2">
-<h3 id="_configure_service_account"><a class="anchor" href="#_configure_service_account"></a>Configure service account</h3>
-<div class="paragraph">
-<p>The client secret must be regenerated</p>
+<div class="imageblock">
+<div class="content">
+<img src="../_images/admin/architecture/roadmap.png" alt="roadmap">
 </div>
 </div>
 </div>

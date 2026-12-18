@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Architecture :: The Algotiqa trading platform</title>
-    <link rel="canonical" href="https://algotiqa.github.io/algotiqa/dev/admin/architecture.html">
+    <title>Database structure :: The Algotiqa trading platform</title>
+    <link rel="canonical" href="https://algotiqa.github.io/algotiqa/0.9.7/admin/database.html">
     <meta name="generator" content="Antora 3.2.3">
     <link rel="stylesheet" href="../../../_/css/site.css">
   </head>
@@ -32,7 +32,7 @@
   </nav>
 </header>
 <div class="body">
-<div class="nav-container" data-component="algotiqa" data-version="dev">
+<div class="nav-container" data-component="algotiqa" data-version="0.9.7">
   <aside class="nav">
     <div class="panels">
 <div class="nav-panel-menu is-active" data-panel="menu">
@@ -131,13 +131,13 @@
     <button class="nav-item-toggle"></button>
     <span class="nav-text">Administration guide</span>
 <ul class="nav-list">
-  <li class="nav-item is-current-page" data-depth="2">
+  <li class="nav-item" data-depth="2">
     <a class="nav-link" href="architecture.html">Architecture</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="keycloak.html">Keycloak setup</a>
   </li>
-  <li class="nav-item" data-depth="2">
+  <li class="nav-item is-current-page" data-depth="2">
     <a class="nav-link" href="database.html">Database structure</a>
   </li>
 </ul>
@@ -164,14 +164,14 @@
 <div class="nav-panel-explore" data-panel="explore">
   <div class="context">
     <span class="title">Algotiqa</span>
-    <span class="version">dev</span>
+    <span class="version">0.9.7</span>
   </div>
   <ul class="components">
     <li class="component is-current">
       <div class="title"><a href="../home.html">Algotiqa</a></div>
       <ul class="versions">
         <li class="version is-current is-latest">
-          <a href="../home.html">dev</a>
+          <a href="../home.html">0.9.7</a>
         </li>
         <li class="version">
           <a href="../../0.9.6/home.html">0.9.6</a>
@@ -191,14 +191,14 @@
   <ul>
     <li><a href="../home.html">Algotiqa</a></li>
     <li>Administration guide</li>
-    <li><a href="architecture.html">Architecture</a></li>
+    <li><a href="database.html">Database structure</a></li>
   </ul>
 </nav>
 <div class="page-versions">
-  <button class="version-menu-toggle" title="Show other versions of page">dev</button>
+  <button class="version-menu-toggle" title="Show other versions of page">0.9.7</button>
   <div class="version-menu">
-    <a class="version is-current" href="architecture.html">dev</a>
-    <a class="version" href="../../0.9.6/admin/architecture.html">0.9.6</a>
+    <a class="version is-current" href="database.html">0.9.7</a>
+    <a class="version" href="../../0.9.6/admin/database.html">0.9.6</a>
   </div>
 </div>
 </div>
@@ -207,115 +207,33 @@
   <div class="toc-menu"></div>
 </aside>
 <article class="doc">
-<h1 class="page">Architecture</h1>
+<h1 class="page">Database structure</h1>
 <div class="sect1">
-<h2 id="_introduction"><a class="anchor" href="#_introduction"></a>Introduction</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>The platform is designed as a set of microservices and engines:</p>
-</div>
-<table class="tableblock frame-all grid-all stretch">
-<colgroup>
-<col style="width: 50%;">
-<col style="width: 50%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Component</th>
-<th class="tableblock halign-left valign-top">Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Gateway</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Common entrypoint for the platform that dispatches requests to all other components</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Web user interface</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Graphical interface of the platform</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Inventory Server</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Manages the inventory: trading systems, sessions, instruments, connections, etc&#8230;&#8203;</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Portfolio Trader</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Takes care of trading system executions, portfolios, metrics collection and money management in general</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Data Collector</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Stores instrument data into a local database (Timescale DB). Provide data to all other components</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">System Adapter</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Connects Algotiqa to external data providers and brokers</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Rewind engine</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">This is the trading runtime: takes prices from the data collector and sends buy/sell orders to adapters. Uses the Tiq engine to run trading systems</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Storage manager</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Manages all file related contents associated to a trading system (Tiq code, documentation, etc&#8230;&#8203;)</p></td>
-</tr>
-</tbody>
-</table>
-<div class="paragraph">
-<p>There is also a small set of other minor components. As the development of the platform requires ages, some components have been developed to take advantage of other existing products (like Multicharts).</p>
-</div>
-<table class="tableblock frame-all grid-all stretch">
-<colgroup>
-<col style="width: 50%;">
-<col style="width: 50%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Component</th>
-<th class="tableblock halign-left valign-top">Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Strategy Fetcher</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Component to read exported metrics generated above and export them as REST services</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Strategy metrics export</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Multicharts function in PowerLanguage to export daily profits in semi-CSV format</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="sect1">
-<h2 id="_design"><a class="anchor" href="#_design"></a>Design</h2>
+<h2 id="_inventory_server"><a class="anchor" href="#_inventory_server"></a>Inventory server</h2>
 <div class="sectionbody">
 <div class="imageblock">
 <div class="content">
-<img src="../_images/admin/architecture/components.png" alt="components">
+<img src="../_images/admin/database/inventory-server.png" alt="Inventory Server">
 </div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_queue_subsystem"><a class="anchor" href="#_queue_subsystem"></a>Queue subsystem</h2>
+<h2 id="_data_collector"><a class="anchor" href="#_data_collector"></a>Data collector</h2>
 <div class="sectionbody">
 <div class="imageblock">
 <div class="content">
-<img src="../_images/admin/architecture/queues.png" alt="queues">
+<img src="../_images/admin/database/data-collector.png" alt="Data Collector">
 </div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_roadmap"><a class="anchor" href="#_roadmap"></a>Roadmap</h2>
+<h2 id="_portfolio_trader"><a class="anchor" href="#_portfolio_trader"></a>Portfolio trader</h2>
 <div class="sectionbody">
-<div class="paragraph">
-<p>A (possible) roadmap is depicted below:</p>
-</div>
 <div class="imageblock">
 <div class="content">
-<img src="../_images/admin/architecture/roadmap.png" alt="roadmap">
+<img src="../_images/admin/database/portfolio-trader.png" alt="Portfolio Trader">
 </div>
 </div>
 </div>
