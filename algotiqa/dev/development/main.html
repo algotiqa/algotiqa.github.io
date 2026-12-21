@@ -44,19 +44,6 @@
 <ul class="nav-list">
   <li class="nav-item" data-depth="1">
     <button class="nav-item-toggle"></button>
-    <span class="nav-text">Tutorials</span>
-<ul class="nav-list">
-  <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="../tutorial/video-tutorial.html">Video tutorials</a>
-  </li>
-</ul>
-  </li>
-</ul>
-  </li>
-  <li class="nav-item" data-depth="0">
-<ul class="nav-list">
-  <li class="nav-item" data-depth="1">
-    <button class="nav-item-toggle"></button>
     <span class="nav-text">Installation and deployment</span>
 <ul class="nav-list">
   <li class="nav-item" data-depth="2">
@@ -72,7 +59,25 @@
   <li class="nav-item" data-depth="0">
 <ul class="nav-list">
   <li class="nav-item" data-depth="1">
-    <a class="nav-link" href="../concept/main.html">Core concepts</a>
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Core concepts</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../concept/trading-systems.html">Trading systems</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../concept/connections.html">Connections</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../concept/data-products.html">Data products</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../concept/broker-products.html">Broker products</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../concept/external-systems.html">External trading systems</a>
+  </li>
+</ul>
   </li>
 </ul>
   </li>
@@ -105,15 +110,6 @@
   </li>
   <li class="nav-item" data-depth="2">
     <button class="nav-item-toggle"></button>
-    <span class="nav-text">Exporting data</span>
-<ul class="nav-list">
-  <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="../user/exporting-data/tradestation.html">Exporting data from Tradestation</a>
-  </li>
-</ul>
-  </li>
-  <li class="nav-item" data-depth="2">
-    <button class="nav-item-toggle"></button>
     <span class="nav-text">Tools</span>
 <ul class="nav-list">
   <li class="nav-item" data-depth="3">
@@ -139,6 +135,38 @@
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../admin/database.html">Database structure</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Tutorials</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tutorial/video-tutorial.html">Video tutorials</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">How to</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Export data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../how-to/export-data/tradestation.html">Exporting data from TradeStation</a>
+  </li>
+</ul>
   </li>
 </ul>
   </li>
@@ -250,6 +278,40 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">Portfolio Trader</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ALGO_AUTHENTICATION_CLIENTSECRET</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">&lt;get secret from keycloak&gt;</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_modes"><a class="anchor" href="#_modes"></a>Modes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These conditions define the trading mode of a trading system:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Mode</th>
+<th class="tableblock halign-left valign-top">Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Development</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">finalized = false</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Trading</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">finalized = true AND trading = true</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Archive</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">finalized = true AND trading = false</p></td>
 </tr>
 </tbody>
 </table>

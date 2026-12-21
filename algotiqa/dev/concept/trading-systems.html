@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Trading systems :: The Algotiqa trading platform</title>
+    <link rel="canonical" href="https://algotiqa.github.io/algotiqa/dev/concept/trading-systems.html">
+    <meta name="generator" content="Antora 3.2.3">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://algotiqa.github.io">The Algotiqa trading platform</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="https://github.com/algotiqa/install/releases">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="algotiqa" data-version="dev">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../home.html">Algotiqa</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Installation and deployment</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../deployment/local.html">Local installation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../deployment/cluster.html">Cluster deployment</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Core concepts</span>
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="trading-systems.html">Trading systems</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="connections.html">Connections</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="data-products.html">Data products</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="broker-products.html">Broker products</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="external-systems.html">External trading systems</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">User guide</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Connections</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../user/connection/list.html">Listing connections</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Portfolios</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../user/portfolio/list.html">Listing portfolios</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../user/portfolio/create.html">Creating new portfolios</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Tools</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../user/tool/market-analysis.html">Market analysis</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Administration guide</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../admin/architecture.html">Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../admin/keycloak.html">Keycloak setup</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../admin/database.html">Database structure</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Tutorials</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tutorial/video-tutorial.html">Video tutorials</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">How to</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Export data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../how-to/export-data/tradestation.html">Exporting data from TradeStation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../tiq/main.html">Tiq engine</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../development/main.html">Development reference</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Algotiqa</span>
+    <span class="version">dev</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="../home.html">Algotiqa</a></div>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../home.html">dev</a>
+        </li>
+        <li class="version">
+          <a href="../../0.9.7/home.html">0.9.7</a>
+        </li>
+        <li class="version">
+          <a href="../../0.9.6/home.html">0.9.6</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../home.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../home.html">Algotiqa</a></li>
+    <li>Core concepts</li>
+    <li><a href="trading-systems.html">Trading systems</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">dev</button>
+  <div class="version-menu">
+    <a class="version is-current" href="trading-systems.html">dev</a>
+    <a class="version is-missing" href="../../0.9.7/home.html">0.9.7</a>
+    <a class="version is-missing" href="../../0.9.6/home.html">0.9.6</a>
+  </div>
+</div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Trading systems</h1>
+<div class="sect1">
+<h2 id="_anatomy_of_a_trading_system"><a class="anchor" href="#_anatomy_of_a_trading_system"></a>Anatomy of a trading system</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>In simple terms, a trading system is a computer program that sends orders to a broker and its purpose is to send the correct sequence of orders to maximize the profit. As shown in the diagram below, a trading system is characterized by:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A <strong>data source</strong> that provides data used to make decisions. Most common data consists of prices and volumes. Prices are received at regular time intervals as <strong>bars</strong> and each bar contains the <strong>open</strong>, <strong>high</strong>, <strong>low</strong> and <strong>close</strong> prices relative to that bar. Each trading system focuses on a specific market instrument to trade and the data source provides data for that instrument</p>
+</li>
+<li>
+<p>A <strong>broker</strong> that will receive buy and sell orders relative to the instrument that the system is trading.</p>
+</li>
+<li>
+<p>A <strong>strategy</strong> that implements the actual trading logic, mapping incoming data into buy/sell orders. The strategy is a computer program written in a programming language that can be general purpose (like Python and C#) or specifically designed for trading (like Easy/Power language and MetaTrader)</p>
+</li>
+<li>
+<p>A <strong>session</strong> that specifies the time periods when the market is open (that is the orders are accepted by the broker). Inside these periods, the trading system is triggered at regular intervals defined by a <strong>timeframe</strong> (like every 5, 15, 30, 60 mins)</p>
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="../_images/concept/trading-system/anatomy.png" alt="Anatomy of a trading system">
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+In the Algotiqa platform, the data source instrument and the broker instrument can be different. For example, the data source can provide data for the ES (which is the eMini S&amp;P 500 standard contract) while the broker can receive orders for the MES (the micro contract of the eMini S&amp;P 500). This helps because micro contracts are recent and have only few years of historical data. Makes sense to develop strategies using data from the full contract while sending orders to the micro contract.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_development_stages"><a class="anchor" href="#_development_stages"></a>Development stages</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The development of a trading system passes through several stages. While every stage requires consistent work from the user standpoint, the platform can heavily assist them in making the right decisions. These stages are depicted in the diagram below:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="../_images/concept/trading-system/development-steps.png" alt="Development stages for a trading system">
+</div>
+</div>
+<div class="sect2">
+<h3 id="_development"><a class="anchor" href="#_development"></a>Development</h3>
+<div class="paragraph">
+<p>In the first stage, the user tries to find a proper strategy that can make some profit from the market. Usual approaches include trend following, mean reversion and bias, which are combined with some triggers (used to enforce entering or exiting conditions) over several timeframes (typically 5 mins, 15 mins, 30 mins, 60 mins, 1 day). It is up to the user to try different combinations until a proper strategy is found.</p>
+</div>
+<div class="paragraph">
+<p>The platform doesn&#8217;t help much in finding the proper strategy but can help in validating the overall system:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The <strong>performance window</strong> can be used to view several metrics of the trading system, with both gross and net values/equities to verify the impact of costs</p>
+</li>
+<li>
+<p>The <strong>quality panel</strong> helps in comparing the trading system&#8217;s SQN (System Quality Number) against standard values used by traders and funds. It also shows how the system behaves in different market regimes, allowing to filter away those regimes that are bad for the system</p>
+</li>
+<li>
+<p>The <strong>simulation window</strong> runs the Monte Carlo simulation and provides good estimates for drawdowns that can be expected by the system</p>
+</li>
+<li>
+<p>The <strong>trade analysis window</strong> shows how trades evolve over time, providing hints on ways to implement trailing stops and increase profits</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock caution">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-caution" title="Caution"></i>
+</td>
+<td class="content">
+The platform implements the SQN as (Sharpe Ratio)*Sqrt(number of trades). It doesn&#8217;t calculate the real expectancy as in the original formula of Van Tharpe.
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_filtering"><a class="anchor" href="#_filtering"></a>Filtering</h3>
+
+</div>
+<div class="sect2">
+<h3 id="_position_sizing"><a class="anchor" href="#_position_sizing"></a>Position sizing</h3>
+
+</div>
+<div class="sect2">
+<h3 id="_portfolio_construction"><a class="anchor" href="#_portfolio_construction"></a>Portfolio construction</h3>
+
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_modes_of_a_trading_system"><a class="anchor" href="#_modes_of_a_trading_system"></a>Modes of a trading system</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Modes are logical groupings of trading systems that reflect their lifecycle. There are 3 modes (<strong>development</strong>, <strong>trading</strong> and <strong>archive</strong>) and a trading system can be in only one of them.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="../_images/concept/trading-system/trading-modes.png" alt="Modes of a trading system">
+</div>
+</div>
+<div class="sect2">
+<h3 id="_development_mode"><a class="anchor" href="#_development_mode"></a>Development mode</h3>
+<div class="paragraph">
+<p>When a user creates a new trading system, its mode is set to <strong>development</strong> and any aspect of it can be changed at will. After some development, when the user decides that the trading system is good enough, they can finalize the trading system, moving it to the <strong>trading</strong> mode.</p>
+</div>
+<div class="paragraph">
+<p><strong>Finalization</strong> is the process that closes the development, making the trading system ready for trading.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_trading_mode"><a class="anchor" href="#_trading_mode"></a>Trading mode</h3>
+<div class="paragraph">
+<p>When a trading system is moved to the <strong>trading</strong> mode, the trading engine starts to collect trades for it. In particular, the power flag (on/off) means:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Off</strong> : The trading system is <strong>not live</strong>, but it generates trades anyway. This is a particular status useful to monitor the system with real new data but acting like paper trading (orders are not sent to the broker). After a few months of monitoring, if the performance is satisfactory, the trading system can be turned on to go live</p>
+</li>
+<li>
+<p><strong>On</strong> : The trading system is considered <strong>live</strong> and orders are sent to the broker</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>A trading system in this mode has limited editing capabilities.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_archive_mode"><a class="anchor" href="#_archive_mode"></a>Archive mode</h3>
+<div class="paragraph">
+<p>A user moves a trading system to the <strong>archive</strong> mode when it has been traded in the past (live or paper) but now its performance is not good enough to justify its execution. Trading systems in this mode are not considered by the trading engine so their trades are not collected. Basically, this mode collects all systems that the user doesn&#8217;t want to delete.</p>
+</div>
+<div class="paragraph">
+<p>When in this mode, a trading system has limited editing capabilities. The only fields that can be modified are:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Name</p>
+</li>
+<li>
+<p>Strategy type</p>
+</li>
+<li>
+<p>Overnight flag</p>
+</li>
+<li>
+<p>Tags</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+A trading system in <strong>archive</strong> mode can always be moved back to the <strong>trading</strong> mode.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_trading_system_types"><a class="anchor" href="#_trading_system_types"></a>Trading system types</h2>
+<div class="sectionbody">
+
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+  </body>
+</html>
